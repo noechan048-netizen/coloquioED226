@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es"><head><style id="qw-theme">:root {
+  --color-bg: #ede4d0;
+  --color-text: #2c2418;
+  --color-navbar-bg: #e4dac4;
+  --color-bg-chat-view: #f4ecda;
+  --color-bg-secondary: #f7efdd;
+  --color-bg-tertiary: #e4dac4;
+  --color-bg-hover: #dbd0b8;
+  --color-surface: #e4dac4;
+  --color-surface-hover: #dbd0b8;
+  --color-surface-active: #d0c4aa;
+  --color-border: #cbbfa5;
+  --color-border-light: #ddd3bc;
+  --color-border-strong: #b5a78c;
+  --color-primary: #7a5030;
+  --color-primary-dark: #5e3d24;
+  --color-primary-light: #8b5e3c;
+  --color-primary-bg: #7a50300f;
+  --color-primary-hover-border: #5e3d24;
+  --color-nav-icon-active: #7a5030;
+  --color-nav-hover-border: #7a5030;
+  --color-primary-alpha-3: color-mix(in srgb, #7a5030 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #7a5030 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #7a5030 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #7a5030 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #7a5030 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #7a5030 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #7a5030 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #7a5030 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #7a5030 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #7a5030 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #7a5030 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #7a5030 8%, transparent);
+  --color-primary-border: color-mix(in srgb, #7a5030 22%, transparent);
+  --color-focus-ring: color-mix(in srgb, #7a5030 35%, transparent);
+  --color-sidebar-hover: #5a462d0f;
+  --block-hover-outline: 1px dashed color-mix(in srgb, #7a5030 50%, transparent);
+  --block-selected-outline: 1px solid #8b5e3c;
+  --block-selection-outline-offset: 2px;
+  --block-selected-halo: 0 0 8px color-mix(in srgb, #7a5030 40%, transparent);
+  --color-accent: #7a5030;
+  --color-accent-foreground: #6b4528;
+  --color-accent-dark: #5e3d24;
+  --color-accent-light: #7a50300f;
+  --color-accent-inverse: #f7f0e0;
+  --color-link: #6b4528;
+  --color-primary-gradient-end: #7a50300a;
+  --color-primary-bg-solid: #f4ecda;
+  --color-user-bubble: #e8dfc8;
+  --color-user-bubble-text: #2c2418;
+  --color-text-secondary: #4a3f32;
+  --color-text-tertiary: #8a7e6e;
+  --color-text-muted: #918474;
+  --color-text-on-primary: #f7f0e0;
+  --color-success: #6b8a00;
+  --color-success-dark: #4a6000;
+  --color-success-light: #eaf0d0;
+  --color-success-hover: #5a7500;
+  --color-success-bg: #eaedce;
+  --color-success-border: #d4daa8;
+  --color-success-foreground: #6b8a00;
+  --color-success-dark-foreground: #4a6000;
+  --color-success-text: #4a6000;
+  --color-error: #c43e2a;
+  --color-error-dark: #962e1f;
+  --color-error-light: #fce4df;
+  --color-error-hover: #fce4df;
+  --color-error-bg: #f6e8de;
+  --color-error-border: #eecfc4;
+  --color-error-active-border: #c43e2a;
+  --color-error-foreground: #c43e2a;
+  --color-error-dark-foreground: #962e1f;
+  --color-error-inverse: #f7f0e0;
+  --color-error-text: #962e1f;
+  --color-warning: #a07800;
+  --color-warning-dark: #6e5200;
+  --color-warning-light: #f8edc5;
+  --color-warning-hover: #8a6800;
+  --color-warning-bg: #f9f0da;
+  --color-warning-border: #eddcaa;
+  --color-warning-foreground: #a07800;
+  --color-warning-dark-foreground: #6e5200;
+  --color-warning-inverse: #6e5200;
+  --color-surface-warning: #f8edc5;
+  --color-text-warning: #6e5200;
+  --color-info: #4a7fa0;
+  --color-info-dark: #35607a;
+  --color-info-light: #dce9f0;
+  --color-info-hover: #3d6d8a;
+  --color-info-bg: #eaecdf;
+  --color-info-border: #d4dcc8;
+  --color-info-foreground: #4a7fa0;
+  --color-info-dark-foreground: #35607a;
+  --color-info-inverse: #f7f0e0;
+  --color-overlay: #2c241873;
+  --color-shadow: #2c24181a;
+  --color-hover: #2c24180a;
+  --color-tooltip-bg: #2c2418;
+  --color-tooltip-text: #f7f0e0;
+  --color-voice-purple: #6c71c4;
+  --color-voice-purple-dark: #4a4e99;
+  --color-voice-purple-light: #6c71c4;
+  --color-voice-red: #c43e2a;
+  --color-voice-red-dark: #962e1f;
+  --color-voice-amber: #a07800;
+  --color-voice-purple-glow: #6c71c459;
+  --color-voice-red-glow: #c43e2a59;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --spacing-1: calc(.25rem * 1);
+  --spacing-1-5: calc(.25rem * 1.5);
+  --spacing-2: calc(.25rem * 2);
+  --spacing-3: calc(.25rem * 3);
+  --spacing-4: calc(.25rem * 4);
+  --spacing-5: calc(.25rem * 5);
+  --spacing-6: calc(.25rem * 6);
+  --spacing-7: calc(.25rem * 7);
+  --spacing-8: calc(.25rem * 8);
+  --spacing-9: calc(.25rem * 9);
+  --spacing-10: calc(.25rem * 10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 3px #2c241812;
+  --shadow-md: 0 4px 14px #2c24181c;
+  --color-success-bg-solid: #eaf0d0;
+  --color-error-bg-solid: #fce4df;
+  --color-error-border-solid: #fce4df;
+  --color-warning-bg-solid: #f8edc5;
+  --color-warning-text: #4a3200;
+  --color-info-bg-solid: #dce9f0;
+  --color-info-bg-solid-alt: #dce9f0;
+  --color-info-text: #35607a;
+  --color-info-text-alt: #35607a;
+  --color-emerald: #6b8a00;
+  --color-teal: #4a7fa0;
+  --color-code-bg: #e4dac4;
+  --color-code-header-bg: #dbd0b8;
+  --color-code-text: #2c2418;
+  --color-code-border: #cbbfa5;
+  --color-code-muted: #918474;
+  --color-inline-code-bg: #e4dac4;
+  --color-inline-code-text: #4a3f32;
+  --color-inline-code-border: #cbbfa5;
+  --color-scrollbar-thumb: #b5a78c;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #2c2418;
+  --color-graph-node-text-dim: #918474;
+  --color-graph-edge-default: #b5a78c;
+  --color-graph-edge-cross: #cb4b16;
+  --color-graph-edge-text: #4a3f32;
+  --color-graph-edge-stroke: #f7f0e0;
+  --color-graph-highlight-bg: #c43e2a;
+  --color-graph-highlight-border: #962e1f;
+  --color-graph-search-bg: #a07800;
+  --color-graph-search-border: #8a6800;
+  --color-graph-focus-border: #c43e2a;
+  --color-graph-external-border: #b5a78c;
+  --color-graph-cat-file: #4a7fa0;
+  --color-graph-cat-folder: #8a7e6e;
+  --color-graph-cat-file-aggregate: #35607a;
+  --color-graph-cat-class: #6c71c4;
+  --color-graph-cat-function: #6b8a00;
+  --color-graph-cat-method: #8b5e3c;
+  --color-graph-cat-variable: #a07800;
+  --color-graph-cat-import: #cb4b16;
+  --color-graph-cat-module: #6c71c4;
+  --color-graph-cat-concept: #c43e2a;
+  --color-graph-cat-person: #b84a7a;
+  --color-graph-cat-org: #8b5e3c;
+  --color-graph-cat-organization: #8b5e3c;
+  --color-graph-cat-product: #6c71c4;
+  --color-graph-cat-metric: #b84a7a;
+  --color-graph-cat-location: #4a3f32;
+  --color-graph-cat-date: #b84a7a;
+  --color-graph-cat-code: #4a7fa0;
+  --color-graph-cat-doc: #8a7e6e;
+  --color-graph-cat-url: #8b5e3c;
+  --color-graph-cat-email: #6c71c4;
+  --color-graph-cat-unknown: #b5a78c;
+  --color-graph-rel-contains: #b5a78c;
+  --color-graph-rel-extends: #6c71c4;
+  --color-graph-rel-implements: #4a7fa0;
+  --color-graph-rel-imports: #cb4b16;
+  --color-graph-rel-uses: #6b8a00;
+  --color-graph-rel-calls: #6b8a00;
+  --color-graph-rel-references: #a07800;
+  --color-graph-rel-related-to: #b5a78c;
+  --color-graph-rel-works-on: #c43e2a;
+  --color-graph-rel-owns: #8b5e3c;
+  --color-graph-rel-depends-on: #cb4b16;
+  --color-graph-rel-parent-of: #b5a78c;
+  --qs-content: #fff;
+  --qs-main: #fff;
+  --qs-primary-foreground: #131920;
+  --qs-secondary-foreground: #656871;
+  --qs-tertiary-foreground: #918474;
+  --qs-placeholder-foreground: #8c8c94;
+  --qs-divider: #dedee3;
+  --qs-default-border: #8c8c94;
+  --qs-neutral-soft: #b4b4bb;
+  --qs-neutral-gray-50: #e4dac4;
+  --qs-tertiary-background: #e4dac4;
+  --qs-action-hover: #f3f3f7;
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --qs-font-base-letter-spacing: .15px;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029;
+  --qs-width-modal-sm: 384px;
+  --qs-width-modal-md: 600px;
+  --qs-width-modal-lg: 1136px;
+  --qs-grid-gap: 16px;
+  --qs-grid-gap-xl: 24px;
+  --qs-primary-medium: #8575ff;
+  --qs-primary-inverse: #fff;
+  --qs-neutral-lightest: #f9f9fb;
+  --qs-neutral-light: #f3f3f7;
+  --qs-neutral-default: #dedee3;
+  --qs-neutral-medium: #8c8c94;
+  --qs-neutral-deep: #656871;
+  --qs-neutral-dark: #333843;
+  --qs-neutral-strong: #131920;
+  --qs-neutral-white: #fff;
+  --qs-neutral-black: #000;
+  --qs-success-medium: #005c26;
+  --qs-success-dark: #00471e;
+  --qs-success-light: #d9ffd6;
+  --qs-success-inverse: #fff;
+  --qs-info-default: #006ce0;
+  --qs-info-medium: #003b8f;
+  --qs-info-dark: #002a66;
+  --qs-info-light: #d1f1ff;
+  --qs-info-inverse: #fff;
+  --qs-warning-default: #f2b100;
+  --qs-warning-medium: #db9200;
+  --qs-warning-dark: #573a00;
+  --qs-warning-light: #fffbbd;
+  --qs-warning-inverse: #573a00;
+  --qs-warning-experimental: #f2b100;
+  --qs-warning-experimental-light: #fffbbd;
+  --qs-warning-experimental-light-foreground: #fffbbd;
+  --qs-error-medium: #900;
+  --qs-error-dark: #700000;
+  --qs-error-light: #ffe0e0;
+  --qs-error-inverse: #fff;
+  --qs-connection-default: #db3300;
+  --qs-connection-soft: #ff997a;
+  --qs-connection-light: #ffe0d6;
+  --qs-connection-dark: #661800;
+  --qs-automation-default: #b3008f;
+  --qs-automation-medium: #d600ba;
+  --qs-automation-soft: #ff94f1;
+  --qs-automation-light: #ffe0fb;
+  --qs-automation-dark: #660052;
+  --qs-insight-default: #a000b8;
+  --qs-insight-soft: #f299ff;
+  --qs-insight-light: #fce6ff;
+  --qs-insight-dark: #590066;
+  --qs-visualization-default: #7300e5;
+  --qs-visualization-soft: #d4a8ff;
+  --qs-visualization-light: #f2e5ff;
+  --qs-visualization-dark: #45008a;
+  --qs-spice: #ff9800;
+  --qs-coachmark: #006ce0;
+  --qs-brand: #fff;
+  --qs-brand-foreground: #131920;
+  --qs-brand-navbar: #131920;
+  --qs-brand-navbar-foreground: #fff;
+  --qs-brand-navbar-light: #dedee3;
+  --qs-brand-navbar-dark: #000;
+  --qs-application-navbar: #4200db;
+  --qs-application-navbar-foreground: #fff;
+  --qs-application-navbar-light: #e8e6ff;
+  --qs-application-navbar-dark: #35009e;
+  --qs-dimension: #4200db;
+  --qs-dimension-foreground: #fff;
+  --qs-dimension-experimental: #4200db;
+  --qs-dimension-experimental-foreground: #4200db;
+  --qs-measure: #00802f;
+  --qs-measure-foreground: #fff;
+  --qs-measure-experimental: #f2b100;
+  --qs-measure-experimental-foreground: #f2b100;
+  --qs-content-inverse: #333843;
+  --qs-content-inverse-active: #131920;
+  --qs-secondary: #dedee3;
+  --qs-disabled: #8c8c94;
+  --qs-divider-light: #f3f3f7;
+  --qs-hover-border: #333843;
+  --qs-active-border: #4200db;
+  --qs-disabled-border: #dedee3;
+  --qs-error-border: #ffe0e0;
+  --qs-error-active-border: #db0000;
+  --qs-disabled-foreground: #b4b4bb;
+  --qs-primary-inverse-foreground: #fff;
+  --qs-error-foreground: #db0000;
+  --qs-contrast-foreground: #131920;
+  --qs-main-foreground: #131920;
+  --qs-main-secondary-foreground: #656871;
+  --qs-action-disabled: #f3f3f7;
+  --qs-action-active: #e8e6ff;
+  --qs-default-badge: #dedee3;
+  --qs-tag-default: #dedee3;
+  --qs-tag-soft-border: #b4b4bb;
+  --qs-focus-offset: 1px;
+  --qs-toggle-tile-sm: calc(.25rem * 8);
+  --qs-toggle-tile-md: calc(.25rem * 12);
+  --qs-toggle-tile-lg: calc(.25rem * 15);
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: #b400aa;
+  --highlight-selected-bg-color: #006400;
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+  color-scheme: light;
+}
+body { background: var(--color-bg); color: var(--color-text); }
+a { color: var(--color-link, var(--color-primary)); }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador — Dinámica viral (Nowak &amp; May)</title>
+<style>
+  :root{ --x:#3478ba; --y:#c8463c; --v:#289650; --bg:#f7f8fa; --card:#fff; --ink:#223; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#5b4a8a;color:#fff;padding:12px 16px}
+  header h1{margin:0;font-size:1.05rem}
+  header p{margin:4px 0 0;font-size:.8rem;opacity:.9}
+  .wrap{max-width:900px;margin:0 auto;padding:12px}
+  .card{background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:14px;margin-bottom:12px}
+  canvas{width:100%;height:auto;display:block}
+  .r0{font-size:1.1rem;text-align:center;margin:6px 0;font-weight:600}
+  .r0 .val{padding:2px 10px;border-radius:8px;color:#fff}
+  .slider{margin:10px 0}
+  .slider label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:2px}
+  .slider input[type=range]{width:100%}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.82rem;margin-top:6px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .presets button{border:0;border-radius:8px;padding:8px 12px;font-size:.85rem;cursor:pointer;background:#e7e2f2;color:#4a3d72}
+  .presets button:active{background:#d4cae8}
+  .note{font-size:.75rem;color:#667;text-align:center;margin-top:4px}
+  .eqs{font-size:.8rem;color:#445;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dinámica viral intra-huésped — modelo de Nowak &amp; May</h1>
+  <p>XIX Coloquio de Enseñanza y Aplicaciones de las Ecuaciones Diferenciales · M.C.M. Noé Chan</p>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <div class="eqs">
+      x′ = λ − d·x − β·x·v &nbsp;&nbsp;|&nbsp;&nbsp;
+      y′ = β·x·v − a·y &nbsp;&nbsp;|&nbsp;&nbsp;
+      v′ = k·y − u·v
+    </div>
+    <div class="r0" id="r0box">R₀ = <span class="val" id="r0val">—</span></div>
+    <div class="note" id="r0msg"></div>
+  </div>
+
+  <div class="card">
+    <canvas id="plot" width="860" height="380"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--x)"></i>x — células sanas</span>
+      <span><i class="dot" style="background:var(--y)"></i>y — infectadas</span>
+      <span><i class="dot" style="background:var(--v)"></i>v — virus</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <label><span>β — tasa de infección</span><span id="lb_beta"></span></label>
+      <input type="range" id="beta" min="0" max="0.005" step="0.00005" value="0.001">
+    </div>
+    <div class="slider">
+      <label><span>k — producción de virus</span><span id="lb_k"></span></label>
+      <input type="range" id="k" min="1" max="60" step="1" value="20">
+    </div>
+    <div class="slider">
+      <label><span>a — muerte de células infectadas</span><span id="lb_a"></span></label>
+      <input type="range" id="a" min="0.1" max="2" step="0.05" value="0.5">
+    </div>
+    <div class="slider">
+      <label><span>u — aclaramiento del virus</span><span id="lb_u"></span></label>
+      <input type="range" id="u" min="1" max="10" step="0.5" value="5">
+    </div>
+    <div class="presets">
+      <button onclick="preset('clear')">Infección se extingue (R₀&lt;1)</button>
+      <button onclick="preset('persist')">Infección persiste (R₀&gt;1)</button>
+      <button onclick="preset('reset')">Reiniciar</button>
+    </div>
+    <div class="note">Parámetros fijos: λ=10, d=0.1. &nbsp; Mueve los deslizadores y observa cómo cambia R₀ y la dinámica.</div>
+  </div>
+</div>
+
+<script>
+const P = { lam:10, d:0.1, beta:0.001, k:20, a:0.5, u:5 };
+const T = 200, dt = 0.05;           // horizonte e incremento
+const ids = ['beta','k','a','u'];
+
+function rhs(s){
+  const [x,y,v]=s;
+  return [ P.lam - P.d*x - P.beta*x*v,
+           P.beta*x*v - P.a*y,
+           P.k*y - P.u*v ];
+}
+function rk4(){
+  let s=[ P.lam/P.d, 1, 1 ];        // condición inicial
+  const xs=[s.slice()];
+  const n=Math.round(T/dt);
+  for(let i=0;i<n;i++){
+    const k1=rhs(s);
+    const k2=rhs(s.map((v,j)=>v+dt/2*k1[j]));
+    const k3=rhs(s.map((v,j)=>v+dt/2*k2[j]));
+    const k4=rhs(s.map((v,j)=>v+dt*k3[j]));
+    s=s.map((v,j)=>v+dt/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));
+    s=s.map(v=>v<0?0:v);
+    if(i%4===0) xs.push(s.slice());
+  }
+  return xs;
+}
+function R0(){ return (P.beta*P.lam*P.k)/(P.d*P.a*P.u); }
+
+function draw(){
+  const data=rk4();
+  const cv=document.getElementById('plot'), ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,pad=42;
+  ctx.clearRect(0,0,W,H);
+  // escalas
+  let maxY=1;
+  data.forEach(p=>p.forEach(v=>{if(v>maxY)maxY=v;}));
+  maxY*=1.08;
+  const X=i=>pad+(W-pad*1.3)*i/(data.length-1);
+  const Y=v=>H-pad-(H-pad*1.6)*v/maxY;
+  // ejes
+  ctx.strokeStyle='#ccc';ctx.lineWidth=1;ctx.beginPath();
+  ctx.moveTo(pad,H-pad);ctx.lineTo(W-pad*0.3,H-pad);
+  ctx.moveTo(pad,H-pad);ctx.lineTo(pad,pad*0.6);ctx.stroke();
+  ctx.fillStyle='#889';ctx.font='12px sans-serif';
+  ctx.fillText('tiempo (días)',W/2-30,H-12);
+  ctx.save();ctx.translate(14,H/2+30);ctx.rotate(-Math.PI/2);ctx.fillText('concentración',0,0);ctx.restore();
+  // curvas
+  const cols=[getCSS('--x'),getCSS('--y'),getCSS('--v')];
+  for(let c=0;c<3;c++){
+    ctx.strokeStyle=cols[c];ctx.lineWidth=2.4;ctx.beginPath();
+    data.forEach((p,i)=>{ const px=X(i),py=Y(p[c]); i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
+    ctx.stroke();
+  }
+}
+function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+function refresh(){
+  ids.forEach(id=>{P[id]=parseFloat(document.getElementById(id).value);
+    document.getElementById('lb_'+id).textContent=document.getElementById(id).value;});
+  const r=R0();
+  const el=document.getElementById('r0val');
+  el.textContent=r.toFixed(2);
+  el.style.background = r<1 ? 'var(--v)' : 'var(--y)';
+  document.getElementById('r0msg').textContent =
+    r<1 ? 'R₀ < 1 : el virus tiende a extinguirse (equilibrio libre de infección).'
+        : 'R₀ > 1 : la infección se establece (equilibrio endémico).';
+  draw();
+}
+function preset(w){
+  if(w==='clear'){P.beta=0.0002;P.k=10;P.a=0.8;P.u=6;}
+  else if(w==='persist'){P.beta=0.002;P.k=35;P.a=0.4;P.u=4;}
+  else {P.beta=0.001;P.k=20;P.a=0.5;P.u=5;}
+  ids.forEach(id=>document.getElementById(id).value=P[id]);
+  refresh();
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',refresh));
+refresh();
+</script>
+
+
+</body></html>
